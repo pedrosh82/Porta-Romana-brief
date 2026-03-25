@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porta Romana — Campaign Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F5F4F1;
+    color: #2C2C2A;
+    padding: 40px 20px;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 48px 52px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+  }
+
+  /* HEADER */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 24px; border-bottom: 2.5px solid #D85A30; margin-bottom: 32px; }
+  .brand-pill { display: inline-block; background: #FAECE7; color: #993C1D; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+  .title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; line-height: 1.15; margin-bottom: 6px; }
+  .subtitle { font-size: 13px; color: #888780; }
+  .badges { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .badge { font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+  .badge-green { background: #E1F5EE; color: #0F6E56; }
+  .badge-coral { background: #FAECE7; color: #993C1D; }
+
+  /* META CARDS */
+  .meta-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 36px; }
+  .meta-card { background: #F5F4F1; border-radius: 12px; padding: 14px 16px; }
+  .meta-label { font-size: 10px; color: #888780; letter-spacing: 0.07em; margin-bottom: 5px; }
+  .meta-value { font-size: 14px; font-weight: 500; }
+  .meta-value.coral { color: #D85A30; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 32px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #D85A30; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: #F0997B; opacity: 0.5; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* CARDS */
+  .card { background: #fff; border: 0.5px solid #DDDBD0; border-radius: 12px; padding: 18px 20px; }
+  .card-label { font-size: 10px; letter-spacing: 0.07em; color: #888780; margin-bottom: 10px; }
+  .card p { font-size: 13px; line-height: 1.65; }
+  .addr-box { background: #FAECE7; border-radius: 10px; padding: 14px 16px; font-size: 13px; color: #712B13; line-height: 1.75; margin-top: 4px; }
+
+  /* CREATORS */
+  .creator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .creator-box { display: flex; align-items: center; gap: 14px; background: #F5F4F1; border-radius: 10px; padding: 14px 16px; }
+  .creator-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .icon-blue { background: #E6F1FB; }
+  .icon-green { background: #EAF3DE; }
+  .creator-label { font-size: 12px; color: #888780; margin-bottom: 2px; }
+  .creator-count { font-size: 17px; font-weight: 500; }
+
+  /* OFFER */
+  .offer-highlight { background: #FAECE7; border-left: 3px solid #D85A30; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .offer-big { font-size: 26px; font-weight: 700; color: #D85A30; line-height: 1.1; }
+  .offer-small { font-size: 12px; color: #993C1D; margin-top: 4px; }
+
+  /* BULLETS */
+  .bullet-list { list-style: none; }
+  .bullet-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; padding: 7px 0; border-bottom: 0.5px solid #EEECE5; line-height: 1.5; }
+  .bullet-list li:last-child { border-bottom: none; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #D85A30; margin-top: 5px; flex-shrink: 0; }
+
+  /* SCHEDULE */
+  .days-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .day-pill { background: #F5F4F1; border-radius: 20px; padding: 5px 13px; font-size: 12px; }
+  .day-no-creator { background: #FAEEDA; color: #854F0B; }
+
+  /* PRICING */
+  .pricing-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .pricing-table th { text-align: left; font-weight: 500; font-size: 10px; letter-spacing: 0.07em; color: #888780; padding: 9px 12px; border-bottom: 0.5px solid #DDDBD0; }
+  .pricing-table td { padding: 11px 12px; border-bottom: 0.5px solid #DDDBD0; }
+  .pricing-table tr:last-child td { border-bottom: none; background: #F5F4F1; font-weight: 500; }
+  .pricing-table tr:last-child td:last-child { color: #D85A30; font-size: 15px; }
+  .text-right { text-align: right; }
+  .muted { color: #888780; }
+
+  /* TIMELINE */
+  .timeline { display: flex; border: 0.5px solid #DDDBD0; border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
+  .tl-month { flex: 1; text-align: center; padding: 12px 6px; border-right: 0.5px solid #DDDBD0; }
+  .tl-month:last-child { border-right: none; }
+  .tl-name { font-size: 12px; color: #888780; margin-bottom: 6px; }
+  .tl-dot { width: 8px; height: 8px; border-radius: 50%; background: #D85A30; margin: 0 auto; }
+
+  /* FOOTER */
+  .footer { margin-top: 36px; padding-top: 20px; border-top: 0.5px solid #DDDBD0; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #888780; }
+  .instants-logo { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #2C2C2A; }
+
+  .note { font-size: 11px; color: #854F0B; margin-top: 8px; font-style: italic; }
+  .small-note { font-size: 11px; color: #888780; margin-top: 8px; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; padding: 32px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="brand-pill">CAMPAIGN BRIEF</div>
+      <div class="title">Porta Romana Bangkok</div>
+      <div class="subtitle">Creator Marketing Campaign — Managed by Instants</div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-green">Managed by Instants</span>
+      <span class="badge badge-coral">Client: Porta Romana BKK</span>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="meta-row">
+    <div class="meta-card"><div class="meta-label">START DATE</div><div class="meta-value coral">1 April 2026</div></div>
+    <div class="meta-card"><div class="meta-label">DURATION</div><div class="meta-value">6 months</div></div>
+    <div class="meta-card"><div class="meta-label">CREATORS / MONTH</div><div class="meta-value">5 nano creators</div></div>
+    <div class="meta-card"><div class="meta-label">TOTAL INVESTMENT</div><div class="meta-value coral">72,000 THB</div></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-title">About the client</div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-label">BRAND</div>
+        <p><strong>Porta Romana BKK</strong> — Italian artisanal bakery based in Bangkok, specialising in sourdough breads, focaccia, and pala-style sandwiches. Instagram: <strong>@portaromanabkk</strong></p>
+      </div>
+      <div class="card">
+        <div class="card-label">LOCATION</div>
+        <div class="addr-box">466 Phlu Garden Villa, 14 Soi Sathon 3<br>Thung Maha Mek, Sathon<br>Bangkok 10120, Thailand</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATORS -->
+  <div class="section">
+    <div class="section-title">Creator setup</div>
+    <div class="creator-grid">
+      <div class="creator-box">
+        <div class="creator-icon icon-blue">🛵</div>
+        <div><div class="creator-label">Delivery via Grab</div><div class="creator-count">3 creators / month</div></div>
+      </div>
+      <div class="creator-box">
+        <div class="creator-icon icon-green">🏪</div>
+        <div><div class="creator-label">Visit at the shop</div><div class="creator-count">2 creators / month</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">CREATOR PROFILE (LOOKALIKE)</div>
+      <p>Nano creators — 1K to 10K followers. Lifestyle & food-oriented, young audience. Profile similar to creators used for Rocket Coffee campaigns.</p>
+    </div>
+  </div>
+
+  <!-- OFFER & SCHEDULE -->
+  <div class="section">
+    <div class="section-title">Offer & scheduling</div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-label">OFFER PER CREATOR</div>
+        <div class="offer-highlight">
+          <div class="offer-big">1,000 THB</div>
+          <div class="offer-small">for the creator + 1 guest (friend of the creator) — 2 people total</div>
+        </div>
+        <ul class="bullet-list">
+          <li><span class="dot"></span>Menu items: pizza, pala sandwich, drinks, desserts — free choice</li>
+          <li><span class="dot"></span>Delivery creators: Porta Romana covers the delivery fee</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">SCHEDULE</div>
+        <div class="days-row">
+          <span class="day-pill">Monday</span>
+          <span class="day-pill day-no-creator">Tuesday — no creators</span>
+          <span class="day-pill">Wednesday</span>
+          <span class="day-pill">Thursday</span>
+          <span class="day-pill">Friday</span>
+          <span class="day-pill">Saturday</span>
+          <span class="day-pill">Sunday</span>
+        </div>
+        <p style="font-size:12px;color:#888780;">Time slots: lunch · afternoon snack · dinner</p>
+        <p class="note">* Tuesday: restaurant open but no creator visits accepted</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- IG DELIVERABLES -->
+  <div class="section">
+    <div class="section-title">Instagram deliverables</div>
+    <div class="card">
+      <div class="card-label">REQUIREMENTS PER CREATOR (SAME AS ROCKET COFFEE)</div>
+      <ul class="bullet-list">
+        <li><span class="dot"></span>Content must be published on Instagram as per agreed format</li>
+        <li><span class="dot"></span>Tag <strong>@portaromanabkk</strong> in post and stories</li>
+        <li><span class="dot"></span>Follow Instants' content guidelines and quality standards</li>
+        <li><span class="dot"></span>Stories and/or feed post showcasing the food experience authentically</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section">
+    <div class="section-title">Pricing breakdown</div>
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>ITEM</th><th>DETAIL</th>
+            <th class="text-right">MONTHLY</th>
+            <th class="text-right">x 6 MONTHS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Instagram — 5 creators</td>
+            <td class="muted">Nano tier, IG deliverables</td>
+            <td class="text-right">10,000 THB</td>
+            <td class="text-right">60,000 THB</td>
+          </tr>
+          <tr>
+            <td>Google Reviews</td>
+            <td class="muted">4 reviews / month</td>
+            <td class="text-right">2,000 THB</td>
+            <td class="text-right">12,000 THB</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Total campaign investment</strong></td>
+            <td class="text-right">12,000 THB</td>
+            <td class="text-right">72,000 THB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <div class="section-title">Campaign timeline</div>
+    <div class="timeline">
+      <div class="tl-month"><div class="tl-name">Apr</div><div class="tl-dot"></div></div>
+      <div class="tl-month"><div class="tl-name">May</div><div class="tl-dot"></div></div>
+      <div class="tl-month"><div class="tl-name">Jun</div><div class="tl-dot"></div></div>
+      <div class="tl-month"><div class="tl-name">Jul</div><div class="tl-dot"></div></div>
+      <div class="tl-month"><div class="tl-name">Aug</div><div class="tl-dot"></div></div>
+      <div class="tl-month"><div class="tl-name">Sep</div><div class="tl-dot"></div></div>
+    </div>
+    <p class="small-note">April 1, 2026 → September 30, 2026 — subject to client confirmation</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="instants-logo">Instants</div>
+    <div>Confidential — for internal and client use only · March 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
